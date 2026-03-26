@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Premium unisex salon — Men, Women, Kids & Special Occasions. Book via WhatsApp.">
+  <meta name="theme-color" content="#6b1e3b">
+  <meta property="og:title"       content="Glamour Studio — Unisex Salon">
+  <meta property="og:description" content="Book your appointment instantly via WhatsApp.">
+  <meta property="og:type"        content="website">
+  <title>Glamour Studio — Unisex Salon</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="config/shop.js"></script>
+  <script src="config/services.js"></script>
+  <script src="config/creator.js"></script>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-inner"><div class="loader-spinner"></div><p>Loading…</p></div>
+</div>
+
+<!-- ANNOUNCEMENT BANNER (shown only if SHOP.announcement is set) -->
+<div id="announcement-bar" class="announcement-bar" style="display:none">
+  <span id="announcement-text"></span>
+  <button onclick="this.parentElement.style.display='none'" aria-label="Close">✕</button>
+</div>
+
+<!-- HERO -->
+<header id="hero">
+  <div class="hero-inner" id="hero-inner"></div>
+  <div class="hero-divider"></div>
+</header>
+
+<!-- STICKY CATEGORY TABS -->
+<nav id="cat-nav" aria-label="Service Categories">
+  <div class="cat-nav-inner" id="cat-nav-inner"></div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION A  ·  BROWSE & SELECT SERVICES
+     Visual identity: WARM CREAM background
+═══════════════════════════════════════════════════════════ -->
+<section id="section-services" class="page-section sec-services">
+  <div class="sec-label-wrap">
+    <div class="sec-label sec-label--services">
+      <span class="sec-num">01</span>
+      <span class="sec-name">Browse &amp; Select Services</span>
+    </div>
+  </div>
+  <div class="section-inner">
+    <div class="sec-heading">
+      <h2>Our Services</h2>
+      <p>Tap any service card to add it to your booking</p>
+    </div>
+    <div id="services-container"></div>
+  </div>
+</section>
+
+<!-- VISUAL BRIDGE A→B -->
+<div class="sec-bridge bridge-a-b" aria-hidden="true">
+  <div class="bridge-content">
+    <span class="bridge-dot"></span>
+    <span class="bridge-line"></span>
+    <span class="bridge-arrow-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </span>
+    <span class="bridge-line"></span>
+    <span class="bridge-dot"></span>
+  </div>
+  <p class="bridge-hint">Your selections appear in Step 2 below</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION B  ·  YOUR BOOKING SUMMARY  (Cart)
+     Visual identity: DEEP DARK background — most premium feel
+═══════════════════════════════════════════════════════════ -->
+<section id="section-cart" class="page-section sec-cart">
+  <div class="sec-label-wrap">
+    <div class="sec-label sec-label--cart">
+      <span class="sec-num">02</span>
+      <span class="sec-name">Your Booking Summary</span>
+    </div>
+  </div>
+  <div class="section-inner">
+
+    <!-- Empty state -->
+    <div id="cart-empty" class="cart-empty">
+      <div class="cart-empty-icon">🛒</div>
+      <h3>Your cart is empty</h3>
+      <p>Go to Step 1 and tap any service — it will appear here with individual date &amp; time slot options</p>
+    </div>
+
+    <!-- Populated cart (hidden until items added) -->
+    <div id="cart-filled" class="cart-filled" style="display:none">
+      <div class="cart-top-bar">
+        <div>
+          <h3 class="cart-title">Selected Services <span id="cart-count" class="cart-count-badge">0</span></h3>
+          <p class="cart-subtitle">Set your preferred date &amp; time slot for each service</p>
+        </div>
+      </div>
+      <div id="cart-list" class="cart-list"></div>
+      <div class="cart-footer">
+        <div class="cart-footer-left">
+          <span class="cart-total-label">Estimated Total</span>
+          <span class="cart-total-note" id="cart-total-note"></span>
+        </div>
+        <span class="cart-total-amount" id="cart-total-amount">₹0</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- VISUAL BRIDGE B→C -->
+<div class="sec-bridge bridge-b-c" aria-hidden="true">
+  <div class="bridge-content">
+    <span class="bridge-dot"></span>
+    <span class="bridge-line"></span>
+    <span class="bridge-arrow-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </span>
+    <span class="bridge-line"></span>
+    <span class="bridge-dot"></span>
+  </div>
+  <p class="bridge-hint">Ready? Enter your details and send via WhatsApp</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION C  ·  BOOK YOUR APPOINTMENT
+     Visual identity: FRESH ACCENT background
+═══════════════════════════════════════════════════════════ -->
+<section id="section-booking" class="page-section sec-booking">
+  <div class="sec-label-wrap">
+    <div class="sec-label sec-label--booking">
+      <span class="sec-num">03</span>
+      <span class="sec-name">Confirm &amp; Book</span>
+    </div>
+  </div>
+  <div class="section-inner" style="max-width:680px">
+    <div class="booking-card">
+      <div class="booking-card-header">
+        <div class="booking-header-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.117 1.523 5.845L.057 23.428l5.756-1.508A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.018-1.38l-.36-.214-3.717.975.993-3.63-.235-.374A9.817 9.817 0 012.182 12C2.182 6.584 6.584 2.182 12 2.182S21.818 6.584 21.818 12 17.416 21.818 12 21.818z"/></svg>
+        </div>
+        <div>
+          <h2>Book Your Appointment</h2>
+          <p>Your details · Confirm · Send via WhatsApp</p>
+        </div>
+      </div>
+      <div class="booking-card-body" id="booking-form-inner"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="section-gallery" class="page-section sec-gallery" style="display:none">
+  <div class="section-inner">
+    <div class="sec-heading">
+      <h2>Our Gallery</h2>
+      <p>A glimpse inside our world</p>
+    </div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- QR CODE -->
+<section id="section-qr" class="page-section sec-qr">
+  <div class="sec-heading">
+    <h2>Share Our Salon</h2>
+    <p>Scan with any phone camera to open this website</p>
+  </div>
+  <div class="qr-card">
+    <div id="qr-wrap"></div>
+    <p class="qr-label">📷 Scan to visit &amp; book</p>
+    <p class="qr-url" id="qr-url"></p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="section-location" class="page-section sec-location">
+  <div class="section-inner">
+    <div class="sec-heading">
+      <h2>Find Us</h2>
+      <p>Visit us or request a home service</p>
+    </div>
+    <div class="location-grid">
+      <div class="address-card"><h3>📍 Address &amp; Hours</h3><div id="address-content"></div></div>
+      <div class="map-wrap" id="map-wrap"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="site-footer"><div id="footer-inner"></div></footer>
+
+<!-- CONFIRMATION MODAL -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-label="Booking Confirmation">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>✅ Confirm Your Booking</h3>
+      <p>Review &amp; edit before sending to WhatsApp</p>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- GALLERY LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lightbox-close" onclick="closeLightbox()" aria-label="Close">✕</button>
+  <img id="lightbox-img" src="" alt="Gallery image">
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="scroll-top" aria-label="Back to top">↑</button>
+
+<script src="js/app.js"></script>
+</body>
+</html>
